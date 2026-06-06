@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>PAYMENTS</h2>
+
+<div class="content-box">
+    <p>This page displays all payments in the RENTRUCK system.</p>
+
+    {% if payments %}
+    <table>
+        <tr>
+            <th>Payment ID</th>
+            <th>Invoice ID</th>
+            <th>Payment Method</th>
+            <th>Payment Date</th>
+            <th>Amount</th>
+        </tr>
+
+        {% for payment in payments %}
+        <tr>
+            <td>{{ payment.PaymentID }}</td>
+            <td>{{ payment.InvoiceID }}</td>
+            <td>{{ payment.PaymentMethod }}</td>
+            <td>{{ payment.PaymentDate }}</td>
+            <td>{{ payment.Amount }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>No payments found.</p>
+    {% endif %}
+</div>
+{% endblock %}

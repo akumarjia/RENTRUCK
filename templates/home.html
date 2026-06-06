@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Welcome to the RENTRUCK internal management dashboard.</h2>
+
+<h3 class="section-title">MASTER DATA</h3>
+<div class="grid-container">
+    <div class="card">
+        <h3>CUSTOMERS</h3>
+        <p>View and manage customer information.</p>
+        <a href="{{ url_for('customers') }}">Open</a>
+    </div>
+
+    <div class="card">
+        <h3>DRIVERS</h3>
+        <p>View driver records and license information.</p>
+        <a href="{{ url_for('drivers') }}">Open</a>
+    </div>
+
+    <div class="card">
+        <h3>TRUCKS</h3>
+        <p>View truck details and status information.</p>
+        <a href="{{ url_for('trucks') }}">Open</a>
+    </div>
+</div>
+
+<h3 class="section-title">OPERATIONS</h3>
+<div class="grid-container">
+    <div class="card">
+        <h3>RESERVATIONS</h3>
+        <p>View customer reservations and booking information.</p>
+        <a href="{{ url_for('reservations') }}">Open</a>
+    </div>
+
+    <div class="card">
+        <h3>MISSIONS</h3>
+        <p>View and monitor scheduled missions.</p>
+        <a href="{{ url_for('missions') }}">Open</a>
+    </div>
+</div>
+
+<h3 class="section-title">FINANCE</h3>
+<div class="grid-container">
+    <div class="card">
+        <h3>INVOICES</h3>
+        <p>View invoice records and billed amounts.</p>
+        <a href="{{ url_for('invoices') }}">Open</a>
+    </div>
+
+    <div class="card">
+        <h3>PAYMENTS</h3>
+        <p>View payment records and payment methods.</p>
+        <a href="{{ url_for('payments') }}">Open</a>
+    </div>
+</div>
+
+<h3 class="section-title">REPORTS AND ACTIONS</h3>
+<div class="grid-container">
+    <div class="card">
+        <h3>QUERY PAGE</h3>
+        <p>Run reports and project queries.</p>
+        <a href="{{ url_for('queries') }}">Open</a>
+    </div>
+
+    <div class="card">
+        <h3>TRANSACTION PAGE</h3>
+        <p>Perform mission-related updates and cancellations.</p>
+        <a href="{{ url_for('transactions') }}">Open</a>
+    </div>
+</div>
+{% endblock %}

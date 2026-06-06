@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>DRIVERS</h2>
+
+<div class="content-box">
+    <p>This page displays all drivers in the RENTRUCK system.</p>
+
+    {% if drivers %}
+    <table>
+        <tr>
+            <th>Driver ID</th>
+            <th>Name</th>
+            <th>License Type</th>
+            <th>Phone Number</th>
+        </tr>
+
+        {% for driver in drivers %}
+        <tr>
+            <td>{{ driver.DriverID }}</td>
+            <td>{{ driver.Name }}</td>
+            <td>{{ driver.LicenseType }}</td>
+            <td>{{ driver.PhoneNumber }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>No drivers found.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>{{ title }}</h2>
+
+<div class="content-box">
+    <p>Number of results: {{ results|length }}</p>
+
+    {% if results and results|length > 0 %}
+    <table border="1">
+        <tr>
+            {% for column in results[0].keys() %}
+                <th>{{ column }}</th>
+            {% endfor %}
+        </tr>
+
+        {% for row in results %}
+        <tr>
+            {% for value in row.values() %}
+                <td>{{ value }}</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>No results found.</p>
+    {% endif %}
+</div>
+{% endblock %}

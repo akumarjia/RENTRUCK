@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>SAMPLE QUERIES</h2>
+
+<div class="grid-container queries-grid">
+    <div class="card">
+        <h3>Business Customers</h3>
+        <p>List customers that are businesses.</p>
+        <a href="{{ url_for('business_customers') }}">View</a>
+    </div>
+
+    <div class="card">
+        <h3>Reservations ID &gt; 1</h3>
+        <p>List reservations whose reservation number is greater than 1.</p>
+        <a href="{{ url_for('reservations_over_1') }}">View</a>
+    </div>
+
+    <div class="card">
+        <h3>Drivers and Vehicles in Missions</h3>
+        <p>List drivers and vehicles that participated in at least one mission.</p>
+        <a href="{{ url_for('drivers_vehicles_missions') }}">View</a>
+    </div>
+
+    <div class="card">
+        <h3>Missions in Date Range</h3>
+        <p>List missions between March 11, 2026 and March 18, 2026.</p>
+        <a href="{{ url_for('missions_date_range') }}">View</a>
+    </div>
+
+    <div class="card">
+        <h3>Unpaid Invoices</h3>
+        <p>List customers who have not paid their invoices.</p>
+        <a href="{{ url_for('unpaid_invoices') }}">View</a>
+    </div>
+
+    <div class="card">
+        <h3>Drivers Who Drove Heavyweight</h3>
+        <p>List drivers who have driven heavyweight vehicles.</p>
+        <a href="{{ url_for('drivers_GMC') }}">View</a>
+    </div>
+
+    <div class="card">
+        <h3>Invoices Over $1000</h3>
+        <p>List customers with invoices greater than $1000.</p>
+        <a href="{{ url_for('invoices_over_1000') }}">View</a>
+    </div>
+
+    <div class="card">
+        <h3>Customer Invoice Count</h3>
+        <p>List customers with their number of associated invoices.</p>
+        <a href="{{ url_for('customer_invoice_count') }}">View</a>
+    </div>
+
+    <div class="card">
+        <h3>High Mileage Drivers</h3>
+        <p>List drivers with mileage greater than 7000 km in the required period.</p>
+        <a href="{{ url_for('high_mileage_drivers') }}">View</a>
+    </div>
+</div>
+{% endblock %}

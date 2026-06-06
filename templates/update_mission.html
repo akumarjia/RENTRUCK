@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>UPDATE MISSION</h2>
+{% if message %}
+<p class="success-message">{{ message }}</p>
+{% endif %}
+    <div class="table-container">
+        <table>
+            <tr>
+                <th>Mission ID</th>
+                <th>Reservation ID</th>
+                <th>Truck ID</th>
+                <th>Driver ID</th>
+                <th>RDV Location</th>
+                <th>Status</th>
+                <th>Planned Start</th>
+                <th>Planned End</th>
+            </tr>
+
+            {% for m in missions %}
+            <tr>
+                <td>{{ m.MissionID }}</td>
+                <td>{{ m.ReservationID }}</td>
+                <td>{{ m.TruckID }}</td>
+                <td>{{ m.DriverID }}</td>
+                <td>{{ m.RDVLocation }}</td>
+
+                <td class="
+                    {% if m.Status == 'completed' %}status-completed
+                    {% elif m.Status == 'in progress' %}status-progress
+                    {% elif m.Status == 'scheduled' %}status-scheduled
+                    {% elif m.Status == 'cancelled' %}status-cancelled
+                    {% endif %}
+                ">
+                    {{ m.Status }}
+                </td>
+
+                <td>{{ m.PlannedStartDate }}</td>
+                <td>{{ m.PlannedEndDate }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+    </div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>TRUCKS</h2>
+
+<div class="content-box">
+    <p>This page displays all trucks in the RENTRUCK system.</p>
+
+    {% if trucks %}
+    <table>
+        <tr>
+            <th>Truck ID</th>
+            <th>Type</th>
+            <th>Brand</th>
+            <th>Status</th>
+            <th>License Plate</th>
+            <th>Odometer</th>
+            <th>Cost Per Hour</th>
+            <th>Cost Per Km</th>
+        </tr>
+
+        {% for truck in trucks %}
+        <tr>
+            <td>{{ truck.TruckID }}</td>
+            <td>{{ truck.Type }}</td>
+            <td>{{truck.Brand}}</td>
+            <td>{{ truck.Status }}</td>
+            <td>{{ truck.LicensePlate }}</td>
+            <td>{{ truck.Odometer }}</td>
+            <td>{{ truck.CostPerHour }}</td>
+            <td>{{ truck.CostPerKm }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>No trucks found.</p>
+    {% endif %}
+</div>
+{% endblock %}

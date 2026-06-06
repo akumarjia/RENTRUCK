@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>RESERVATIONS</h2>
+
+<div class="content-box">
+    <p>This page displays all reservations in the RENTRUCK system.</p>
+
+    {% if reservations %}
+    <table>
+        <tr>
+            <th>Reservation ID</th>
+            <th>Customer ID</th>
+            <th>Status</th>
+            <th>Reservation Date</th>
+            <th>Contract Start Date</th>
+            <th>Contract End Date</th>
+            <th>Vehicle Type</th>
+        </tr>
+
+        {% for reservation in reservations %}
+        <tr>
+            <td><a href="{{ url_for('reservation_missions', reservation_id=reservation.ReservationID) }}">
+                {{ reservation.ReservationID }}
+                </a>
+            </td>
+            <td>{{ reservation.CustomerID }}</td>
+            <td>{{ reservation.Status }}</td>
+            <td>{{ reservation.ReservationDate }}</td>
+            <td>{{ reservation.ContractStartDate }}</td>
+            <td>{{ reservation.ContractEndDate }}</td>
+            <td>{{reservation.VehicleType}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>No reservations found.</p>
+    {% endif %}
+</div>
+{% endblock %}

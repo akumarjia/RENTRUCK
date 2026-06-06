@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>MISSIONS</h2>
+
+<div class="content-box">
+    <p>This page displays all missions in the RENTRUCK system.</p>
+
+    {% if missions %}
+    <table>
+        <tr>
+            <th>Mission ID</th>
+            <th>Sheet ID</th>
+            <th>Reservation ID</th>
+            <th>Truck ID</th>
+            <th>Driver ID</th>
+            <th>RDV Location</th>
+            <th>Planned Start Date</th>
+            <th>Planned End Date</th>
+            <th>Actual Start Date</th>
+            <th>Actual End Date</th>
+            <th>Status</th>
+        </tr>
+
+        {% for mission in missions %}
+        <tr>
+            <td>{{ mission.MissionID }}</td>
+            <td>{{ mission.SheetID}}</td>
+            <td>{{ mission.ReservationID }}</td>
+            <td>{{ mission.TruckID }}</td>
+            <td>{{ mission.DriverID }}</td>
+            <td>{{ mission.RDVLocation }}</td>
+            <td>{{ mission.PlannedStartDate }}</td>
+            <td>{{ mission.PlannedEndDate }}</td>
+            <td>{{ mission.MissionStart if mission.MissionStart else 'Not started' }}</td>
+            <td>{{ mission.MissionEnd if mission.MissionEnd else '-' }}</td>
+            <td class="
+                {% if mission.Status == 'Scheduled' %}
+                    status-scheduled
+                {% elif mission.Status == 'In Progress' %}
+                    status-progress
+                {% elif mission.Status == 'Completed' %}
+                    status-completed
+                {% elif mission.Status == 'Cancelled' %}
+                    status-cancelled
+                {% endif %}
+            ">
+                {{ mission.Status }}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>No missions found.</p>
+    {% endif %}
+</div>
+{% endblock %}

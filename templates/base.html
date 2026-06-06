@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RENTRUCK System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>RENTRUCK MANAGEMENT SYSTEM</h1>
+        <nav>
+            <a href="{{ url_for('home') }}">HOME</a>
+            <a href="{{ url_for('customers') }}">CUSTOMERS</a>
+            <a href="{{ url_for('drivers') }}">DRIVERS</a>
+            <a href="{{ url_for('trucks') }}">TRUCKS</a>
+            <a href="{{ url_for('reservations') }}">RESERVATIONS</a>
+            <a href="{{ url_for('missions') }}">MISSIONS</a>
+            <a href="{{ url_for('invoices') }}">INVOICES</a>
+            <a href="{{ url_for('payments') }}">PAYMENTS</a>
+            <a href="{{ url_for('queries') }}">QUERIES</a>
+            <a href="{{ url_for('transactions') }}">TRANSACTIONS</a>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

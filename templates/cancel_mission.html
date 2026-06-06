@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>CANCEL MISSION</h2>
+
+<div class="content-box center-box">
+    <form method="POST">
+        <label for="mission_id">Mission ID</label>
+        <input type="number" name="mission_id" id="mission_id" required>
+
+        <button type="submit">Cancel Mission</button>
+    </form>
+
+    {% if message %}
+    <p class="success-message">{{ message }}</p>
+    {% endif %}
+</div>
+{% endblock %}

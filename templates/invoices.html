@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>INVOICES</h2>
+
+<div class="content-box">
+    <p>This page displays all invoices in the RENTRUCK system.</p>
+
+    {% if invoices %}
+    <table>
+        <tr>
+            <th>Invoice ID</th>
+            <th>Reservation ID</th>
+            <th>Invoice Date</th>
+            <th>Total Amount</th>
+            <th>Status</th>
+        </tr>
+
+        {% for invoice in invoices %}
+        <tr>
+            <td>
+                <a href="{{ url_for('invoice_details', invoice_id=invoice.InvoiceID) }}">
+                    {{ invoice.InvoiceID }}
+                </a>
+            </td>
+            <td>{{ invoice.ReservationID }}</td>
+            <td>{{ invoice.InvoiceDate }}</td>
+            <td>{{ invoice.TotalAmount }}</td>
+            <td>{{ invoice.Status }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>No invoices found.</p>
+    {% endif %}
+</div>
+{% endblock %}

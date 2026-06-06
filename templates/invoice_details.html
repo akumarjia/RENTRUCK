@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>INVOICE BREAKDOWN</h2>
+
+<div class="content-box">
+    <p>This page displays the breakdown for Invoice {{ invoice_id }}.</p>
+
+    {% if invoice_lines %}
+    <table>
+        <tr>
+            <th>Invoice ID</th>
+            <th>Mission ID</th>
+            <th>Truck ID</th>
+            <th>Duration Charge</th>
+            <th>KM Charge</th>
+            <th>Cost Per Hour</th>
+            <th>Cost Per KM</th>
+            <th>Line Total</th>
+        </tr>
+
+        {% for line in invoice_lines %}
+        <tr>
+            <td>{{ line.InvoiceID }}</td>
+            <td>{{ line.MissionID }}</td>
+            <td>{{ line.TruckID }}</td>
+            <td>{{ line.DurationCharge }}</td>
+            <td>{{ line.KMCharge }}</td>
+            <td>{{ line.CostPerHour }}</td>
+            <td>{{ line.CostPerKM }}</td>
+            <td>{{ line.DurationCharge + line.KMCharge }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+        <h3>Total Amount: {{ total_amount }}</h3>
+    {% else %}
+    <p>No invoice breakdown found.</p>
+    {% endif %}
+</div>
+{% endblock %}

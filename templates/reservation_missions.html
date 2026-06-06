@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>MISSIONS FOR RESERVATION</h2>
+
+<div class="content-box">
+    <p>Reservation {{ reservation_id }}</p>
+
+    {% if missions %}
+    <table>
+        <tr>
+            <th>Mission ID</th>
+            <th>Truck ID</th>
+            <th>Driver ID</th>
+            <th>RDV Location</th>
+            <th>Status</th>
+            <th>Planned Start</th>
+            <th>Planned End</th>
+        </tr>
+
+        {% for m in missions %}
+        <tr>
+            <td>{{ m.MissionID }}</td>
+            <td>{{ m.TruckID }}</td>
+            <td>{{ m.DriverID }}</td>
+            <td>{{ m.RDVLocation }}</td>
+            <td>{{ m.Status }}</td>
+            <td>{{ m.PlannedStartDate }}</td>
+            <td>{{ m.PlannedEndDate }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>No missions found.</p>
+    {% endif %}
+</div>
+{% endblock %}
